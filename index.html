@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashley Nicole XV | Invytia Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dorado: #B8935A;
+            --dorado-claro: #D9BF8C;
+            --rosa-baby: #F6D5DE;
+            --rosa-claro: #FDF3F5;
+            --rosa-satinado: #FAE6EB;
+            --rosa-pastel: #F3CDD7;
+            --texto: #4A3A33;
+            --texto-suave: #8A6D3B;
+        }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--rosa-claro); color: var(--texto); margin: 0; overflow-x: hidden; }
+        .font-name { font-family: 'Playfair Display', serif; text-transform: none !important; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+
+        /* --- SOBRE --- */
+        #envelope-wrapper { perspective: 1000px; position: relative; z-index: 60; }
+        #envelope {
+            width: 320px; height: 220px; background: white; position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border-radius: 0 0 12px 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            border-top: 90px solid var(--dorado);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2;
+        }
+        .open #flap { transform: rotateX(180deg); }
+        .envelope-content { position: relative; z-index: 1; padding-top: 45px; text-align: center; }
+
+        #music-control {
+            position: fixed; bottom: 25px; right: 25px; z-index: 200;
+            padding: 12px 24px; background: white; border-radius: 50px;
+            align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); cursor: pointer; display: none;
+            font-size: 10px; font-weight: 800; letter-spacing: 2px;
+            border: 1px solid var(--dorado);
+        }
+
+        /* --- BRILLOS --- */
+        .sparkle-glow { animation: pulseSparkle 2s infinite ease-in-out alternate; }
+        @keyframes pulseSparkle {
+            0% { transform: scale(0.6) rotate(0deg); opacity: 0.2; }
+            100% { transform: scale(1.1) rotate(90deg); opacity: 0.8; }
+        }
+
+        .anim-fade-up { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.25, 1, 0.5, 1); }
+        .anim-fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        #main-content { opacity: 0; transition: opacity 1.5s ease; }
+        .show-content { opacity: 1 !important; }
+
+        /* --- FOTOS --- */
+        .foto-marco {
+            border-radius: 2rem; overflow: hidden; box-shadow: 0 20px 40px rgba(184,147,90,0.25);
+            border: 6px solid white; outline: 1px solid rgba(184,147,90,0.5);
+        }
+        .foto-marco img { width: 100%; height: 440px; object-fit: cover; display: block; }
+
+        /* --- CALENDARIO --- */
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; border-radius: 50%; }
+        .cal-head { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--dorado); padding-bottom: 6px; }
+        .cal-today {
+            background: var(--dorado); color: white; font-weight: 700; position: relative;
+            box-shadow: 0 0 0 4px rgba(217,191,140,0.45);
+        }
+
+        .map-frame { width: 100%; height: 220px; border: 0; border-radius: 1.5rem; margin-bottom: 1.25rem; }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <audio id="invite-music" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+
+    <div id="music-control" onclick="toggleMusic()"><span id="music-text">PAUSAR</span></div>
+
+    <!-- SOBRE DE APERTURA -->
+    <div id="opening-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-1000 overflow-hidden" style="background: linear-gradient(135deg, var(--rosa-claro), var(--rosa-satinado), var(--rosa-pastel));">
+
+        <svg class="absolute sparkle-glow" style="top: 15%; left: 10%; width: 28px; color: rgba(184,147,90,0.6);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+        <svg class="absolute sparkle-glow" style="top: 25%; right: 15%; width: 40px; color: rgba(184,147,90,0.35); animation-delay: -1s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+
+        <div id="envelope-wrapper">
+            <div id="envelope">
+                <div id="flap"></div>
+                <div class="envelope-content">
+                    <p class="font-cursive text-2xl" style="color: var(--dorado);">Mis XV Años</p>
+                    <h2 class="font-cursive text-4xl mt-1" style="color: var(--texto);">Ashley Nicole</h2>
+                </div>
+            </div>
+        </div>
+        <button onclick="iniciarApertura()" id="btn-abrir" class="mt-12 px-10 py-3 bg-white rounded-full font-bold tracking-[0.2em] text-xs hover:scale-105 transition-all relative z-10" style="color: var(--texto); box-shadow: 0 10px 25px rgba(74,58,51,0.1); border: 1px solid rgba(184,147,90,0.5);">
+            ABRIR INVITACIÓN
+        </button>
+    </div>
+
+    <main id="main-content" class="hidden relative">
+
+        <!-- HERO (1.jpg) -->
+        <section class="relative h-[95vh] w-full flex items-end justify-center pb-12 -mt-[15px] overflow-hidden">
+            <img src="assets/1.jpg" alt="Ashley Nicole" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0" style="background: linear-gradient(to top, var(--rosa-satinado), rgba(250,230,235,0.4), transparent);"></div>
+            <div class="relative text-center drop-shadow-md">
+                <p class="font-cursive text-4xl md:text-5xl font-bold" style="color: var(--texto);">Mis XV Años</p>
+                <h1 class="font-cursive text-7xl md:text-9xl mt-2" style="color: var(--texto);">Ashley Nicole</h1>
+            </div>
+        </section>
+
+        <!-- CUENTA REGRESIVA -->
+        <section class="py-16 text-center pb-16 relative overflow-hidden" style="background: linear-gradient(to bottom, var(--rosa-satinado), var(--rosa-claro));">
+            <p class="uppercase tracking-[0.3em] text-[10px] font-bold mb-6" style="color: var(--dorado);">Faltan</p>
+            <div id="countdown" class="flex justify-center gap-3 md:gap-8 px-4 relative z-10">
+                <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border: 1px solid rgba(184,147,90,0.4); box-shadow: 0 8px 20px rgba(74,58,51,0.05);">
+                    <span id="days" class="font-name text-3xl md:text-4xl font-bold" style="color: var(--texto);">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color: var(--dorado);">Días</span>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border: 1px solid rgba(184,147,90,0.4); box-shadow: 0 8px 20px rgba(74,58,51,0.05);">
+                    <span id="hours" class="font-name text-3xl md:text-4xl font-bold" style="color: var(--texto);">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color: var(--dorado);">Hrs</span>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border: 1px solid rgba(184,147,90,0.4); box-shadow: 0 8px 20px rgba(74,58,51,0.05);">
+                    <span id="minutes" class="font-name text-3xl md:text-4xl font-bold" style="color: var(--texto);">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color: var(--dorado);">Min</span>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border: 1px solid rgba(184,147,90,0.4); box-shadow: 0 8px 20px rgba(74,58,51,0.05);">
+                    <span id="seconds" class="font-name text-3xl md:text-4xl font-bold" style="color: var(--texto);">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color: var(--dorado);">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENSAJE ESPECIAL + FOTO 2 -->
+        <section class="py-16 px-6 text-center relative overflow-hidden" style="background: linear-gradient(to bottom, var(--rosa-claro), white);">
+            <svg class="absolute sparkle-glow" style="top: 6%; left: 12%; width: 25px; color: rgba(184,147,90,0.35);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+            <p class="font-cursive text-3xl md:text-4xl max-w-xl mx-auto leading-relaxed mb-12 anim-fade-up" style="color: var(--texto);">
+                Con la bendición de Dios y el amor de mis padres te invito a celebrar mis XV años
+            </p>
+            <div class="max-w-sm mx-auto foto-marco anim-fade-up">
+                <img src="assets/2.jpg" alt="Ashley Nicole">
+            </div>
+        </section>
+
+        <!-- PADRES Y PADRINOS -->
+        <section class="py-20 px-6 text-center relative overflow-hidden" style="background: linear-gradient(to bottom, white, var(--rosa-satinado));">
+            <div class="max-w-2xl mx-auto py-12 relative z-10 anim-fade-up" style="border-top: 2px solid rgba(184,147,90,0.5); border-bottom: 2px solid rgba(184,147,90,0.5);">
+                <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 opacity-70" style="color: var(--texto);">Con la bendición de mis padres</p>
+                <h3 class="font-cursive text-4xl md:text-5xl font-bold" style="color: var(--texto);">Elid Dayr</h3>
+                <p class="font-cursive text-3xl my-2" style="color: var(--dorado);">&</p>
+                <h3 class="font-cursive text-4xl md:text-5xl font-bold" style="color: var(--texto);">Yenifer</h3>
+
+                <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 mt-12 opacity-70" style="color: var(--texto);">Y de mis padrinos</p>
+                <h3 class="font-cursive text-3xl md:text-4xl font-bold" style="color: var(--texto);">Karen Herrera Yáñez</h3>
+                <p class="font-cursive text-2xl my-2" style="color: var(--dorado);">&</p>
+                <h3 class="font-cursive text-3xl md:text-4xl font-bold" style="color: var(--texto);">Jesús Zavala</h3>
+            </div>
+            <div class="max-w-sm mx-auto foto-marco mt-14 anim-fade-up">
+                <img src="assets/3.jpg" alt="Ashley Nicole">
+            </div>
+        </section>
+
+        <!-- FECHA + CALENDARIO -->
+        <section class="py-20 px-6 text-center relative overflow-hidden" style="background: linear-gradient(to bottom, var(--rosa-satinado), white);">
+            <h2 class="font-name text-4xl md:text-6xl font-bold tracking-[0.2em] relative z-10 drop-shadow-sm uppercase" style="color: var(--texto);">26 de Diciembre</h2>
+            <p class="font-name text-2xl mt-4 tracking-[0.1em] relative z-10" style="color: var(--texto);">2026</p>
+
+            <div class="max-w-xs mx-auto mt-10 bg-white rounded-[2rem] p-6 shadow-xl anim-fade-up" style="border: 1px solid rgba(184,147,90,0.35);">
+                <h3 class="font-name text-xl mb-4 uppercase tracking-widest" style="color: var(--texto);">Diciembre 2026</h3>
+                <div id="calendar" class="cal-grid"></div>
+            </div>
+
+            <a id="btn-add-cal" href="#" target="_blank" class="inline-block mt-8 px-8 py-4 text-white rounded-2xl text-[10px] tracking-widest font-bold shadow-lg transition-all" style="background-color: var(--dorado);">
+                AGREGAR AL CALENDARIO
+            </a>
+        </section>
+
+        <!-- UBICACIONES -->
+        <section class="py-16 px-4 md:px-8 bg-white">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Ceremonia -->
+                <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background-color: var(--rosa-claro); border: 1px solid rgba(184,147,90,0.25);">
+                    <img src="assets/4.jpg" alt="Iglesia" class="w-full h-56 object-cover select-none pointer-events-none">
+                    <div class="p-8 text-center">
+                        <h2 class="font-name text-3xl mb-3" style="color: var(--texto);">Ceremonia Religiosa</h2>
+                        <!-- Si la clienta confirma la hora de la misa, agregar aquí: <h3 class="font-bold tracking-widest text-lg mb-4" style="color: var(--texto-suave);">00:00 P.M.</h3> -->
+                        <p class="font-semibold text-sm uppercase tracking-wider mb-2" style="color: var(--texto); opacity: 0.7;">Iglesia Santa Anna</p>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            Calle Mariano Matamoros, Col. Cuatlixco
+                        </p>
+                        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps?q=Iglesia+Santa+Anna+Calle+Mariano+Matamoros+Cuautlixco&output=embed"></iframe>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Iglesia+Santa+Anna+Calle+Mariano+Matamoros+Cuautlixco" target="_blank" class="inline-flex items-center justify-center gap-2 px-6 py-4 text-white rounded-2xl text-[10px] tracking-widest font-bold shadow-lg transition-all w-full md:w-auto" style="background-color: var(--dorado);">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            ABRIR EN GOOGLE MAPS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recepción -->
+                <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background-color: var(--rosa-claro); border: 1px solid rgba(184,147,90,0.25); transition-delay: 0.2s;">
+                    <img src="assets/5.jpg" alt="Recepción" class="w-full h-56 object-cover select-none pointer-events-none">
+                    <div class="p-8 text-center">
+                        <h2 class="font-name text-3xl mb-1" style="color: var(--texto);">Recepción</h2>
+                        <h3 class="font-bold tracking-widest text-lg mb-4" style="color: var(--texto-suave);">4:00 P.M.</h3>
+                        <p class="font-semibold text-sm uppercase tracking-wider mb-2" style="color: var(--texto); opacity: 0.7;">Jardín Margaritas</p>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            Cuautlixco
+                        </p>
+                        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps?q=Margaritas+Jardin+Cuautlixco&output=embed"></iframe>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Margaritas+Jardin+Cuautlixco" target="_blank" class="inline-flex items-center justify-center gap-2 px-6 py-4 text-white rounded-2xl text-[10px] tracking-widest font-bold shadow-lg transition-all w-full md:w-auto" style="background-color: var(--dorado);">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            ABRIR EN GOOGLE MAPS
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOTO 6 -->
+        <section class="py-16 px-6" style="background-color: var(--rosa-satinado);">
+            <div class="max-w-sm mx-auto foto-marco anim-fade-up">
+                <img src="assets/6.jpg" alt="Ashley Nicole">
+            </div>
+        </section>
+
+        <!-- CÓDIGO DE VESTIMENTA -->
+        <section class="py-16 px-8 text-center bg-white anim-fade-up">
+            <svg class="w-12 h-12 mx-auto mb-3" style="color: var(--dorado);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09l2.846.813-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"></path>
+            </svg>
+            <h2 class="font-name text-2xl mb-4" style="color: var(--texto);">Código de Vestimenta</h2>
+            <p class="font-light italic max-w-sm mx-auto" style="color: var(--texto-suave);">Se reserva el color rosa para la quinceañera.</p>
+        </section>
+
+        <!-- FOTO 7 -->
+        <section class="py-16 px-6" style="background: linear-gradient(to bottom, white, var(--rosa-pastel), var(--rosa-claro));">
+            <div class="max-w-sm mx-auto foto-marco anim-fade-up">
+                <img src="assets/7.jpg" alt="Ashley Nicole">
+            </div>
+        </section>
+
+        <!-- CONFIRMACIÓN -->
+        <section class="py-16 px-6 anim-fade-up" style="background-color: var(--rosa-claro);" id="confirmacion">
+            <div class="max-w-md mx-auto bg-white p-10 rounded-[3rem] shadow-xl text-center" style="border: 1px solid rgba(184,147,90,0.25);">
+                <h2 class="font-name text-2xl mb-6 uppercase tracking-widest" style="color: var(--texto);">Confirmar</h2>
+                <input type="text" id="rsvp-nombre" placeholder="Nombre completo" class="w-full p-4 mb-4 rounded-2xl outline-none" style="background-color: rgba(184,147,90,0.07); border: 1px solid rgba(184,147,90,0.4); color: var(--texto);">
+                <select id="rsvp-asistencia" class="w-full p-4 mb-6 rounded-2xl outline-none" style="background-color: rgba(184,147,90,0.07); border: 1px solid rgba(184,147,90,0.4); color: var(--texto);">
+                    <option value="Confirmado">Sí, asistiré</option>
+                    <option value="No asistirá">No podré asistir</option>
+                </select>
+                <button onclick="procesarConfirmacion()" id="btn-rsvp" class="w-full py-4 text-white rounded-2xl font-bold tracking-widest text-[10px] transition-colors" style="background-color: var(--dorado);">ENVIAR Y NOTIFICAR POR WHATSAPP</button>
+            </div>
+        </section>
+
+        <!-- MURO DE DESEOS -->
+        <section class="py-16 px-6 text-center bg-white anim-fade-up">
+            <h2 class="font-name text-3xl mb-8" style="color: var(--texto);">Muro de Deseos</h2>
+            <div class="max-w-2xl mx-auto space-y-4">
+                <textarea id="muro-mensaje" placeholder="Déjale un mensaje lindo a Ashley Nicole..." class="w-full h-40 p-8 rounded-3xl outline-none italic resize-none" style="background-color: var(--rosa-claro); border: 1px solid rgba(184,147,90,0.4); color: var(--texto);"></textarea>
+                <input type="text" id="muro-nombre" placeholder="Tu nombre" class="w-full p-4 rounded-2xl outline-none" style="background-color: var(--rosa-claro); border: 1px solid rgba(184,147,90,0.4); color: var(--texto);">
+                <button onclick="enviarDeseo()" id="btn-muro" class="px-12 py-4 rounded-full font-bold text-[10px] tracking-widest transition-colors" style="border: 2px solid rgba(184,147,90,0.7); color: var(--texto-suave);">PUBLICAR MENSAJE</button>
+            </div>
+        </section>
+
+        <footer class="py-10 text-center text-[9px] tracking-[0.5em]" style="color: rgba(184,147,90,0.7);">INVYTIA PLATINUM EXPERIENCE</footer>
+    </main>
+
+    <script>
+        const audio = document.getElementById('invite-music');
+        const musicText = document.getElementById('music-text');
+        // IMPORTANTE: reemplazar por el Apps Script propio de esta clienta
+        const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbw9gZsphHUZHtwBwhxZQ-orpPNw5RVu0r_DicgJss3VsCMWQU-KVJ-Z6vlKC4utsCzEsA/exec';
+        const WHATSAPP = '527351042383';
+
+        // Evento: 26 de diciembre de 2026, 4:00 PM (mes 11 = diciembre)
+        const EVENTO = new Date(2026, 11, 26, 16, 0, 0);
+
+        function iniciarApertura() {
+            document.getElementById('envelope-wrapper').classList.add('open');
+            document.getElementById('btn-abrir').style.display = 'none';
+            audio.play().catch(e => console.log("Audio deferred"));
+            document.getElementById('music-control').style.display = 'flex';
+
+            setTimeout(() => {
+                document.getElementById('opening-overlay').style.opacity = '0';
+                document.getElementById('main-content').classList.remove('hidden');
+                initObserver();
+                setTimeout(() => {
+                    document.getElementById('opening-overlay').style.display = 'none';
+                    document.getElementById('main-content').classList.add('show-content');
+                    document.body.style.overflowY = 'auto';
+                    startCountdown();
+                }, 1000);
+            }, 1500);
+        }
+
+        function initObserver() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.anim-fade-up').forEach(el => observer.observe(el));
+        }
+
+        // --- Widget de calendario ---
+        function buildCalendar() {
+            const cal = document.getElementById('calendar');
+            const y = EVENTO.getFullYear(), m = EVENTO.getMonth(), d = EVENTO.getDate();
+            const dias = ['D','L','M','M','J','V','S'];
+            let html = dias.map(x => `<div class="cal-head">${x}</div>`).join('');
+            const first = new Date(y, m, 1).getDay();
+            const total = new Date(y, m + 1, 0).getDate();
+            for (let i = 0; i < first; i++) html += '<div></div>';
+            for (let n = 1; n <= total; n++) {
+                html += `<div class="cal-day ${n === d ? 'cal-today' : ''}">${n}</div>`;
+            }
+            cal.innerHTML = html;
+
+            const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const fin = new Date(EVENTO.getTime() + 7 * 3600 * 1000);
+            const link = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+                + '&text=' + encodeURIComponent('XV Años de Ashley Nicole')
+                + '&dates=' + fmt(EVENTO) + '/' + fmt(fin)
+                + '&details=' + encodeURIComponent('Recepción en Jardín Margaritas')
+                + '&location=' + encodeURIComponent('Jardín Margaritas, Cuautlixco');
+            document.getElementById('btn-add-cal').href = link;
+        }
+        buildCalendar();
+
+        async function procesarConfirmacion() {
+            const nombre = document.getElementById('rsvp-nombre').value;
+            const asistencia = document.getElementById('rsvp-asistencia').value;
+            const btn = document.getElementById('btn-rsvp');
+            if (!nombre) return alert("Por favor escribe tu nombre");
+
+            btn.innerText = "REGISTRANDO...";
+            try {
+                await fetch(URL_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ tipo: 'confirmacion', nombre, asistencia }) });
+                const msg = `¡Hola! Confirmo mi asistencia a los XV de Ashley Nicole: ${nombre}. Estado: ${asistencia}`;
+                window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+                btn.innerText = "¡REGISTRADO!";
+            } catch (e) { alert("Error al conectar"); btn.innerText = "REINTENTAR"; }
+        }
+
+        async function enviarDeseo() {
+            const mensaje = document.getElementById('muro-mensaje').value;
+            const nombre = document.getElementById('muro-nombre').value;
+            const btn = document.getElementById('btn-muro');
+            if (!mensaje || !nombre) return alert("Llena ambos campos");
+            btn.innerText = "PUBLICANDO...";
+            try {
+                await fetch(URL_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ tipo: 'deseo', mensaje, nombre }) });
+                alert("¡Mensaje publicado con éxito!");
+                document.getElementById('muro-mensaje').value = "";
+                document.getElementById('muro-nombre').value = "";
+                btn.innerText = "PUBLICAR MENSAJE";
+            } catch (e) { alert("Error"); btn.innerText = "PUBLICAR MENSAJE"; }
+        }
+
+        function startCountdown() {
+            const target = EVENTO.getTime();
+            const tick = () => {
+                const dist = target - new Date().getTime();
+                if (dist > 0) {
+                    document.getElementById("days").innerText = Math.floor(dist / 86400000);
+                    document.getElementById("hours").innerText = Math.floor((dist % 86400000) / 3600000);
+                    document.getElementById("minutes").innerText = Math.floor((dist % 3600000) / 60000);
+                    document.getElementById("seconds").innerText = Math.floor((dist % 60000) / 1000);
+                }
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); musicText.innerText = "PAUSAR"; }
+            else { audio.pause(); musicText.innerText = "REANUDAR"; }
+        }
+    </script>
+</body>
+</html>
